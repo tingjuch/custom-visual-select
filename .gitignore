@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+.tmp/
+dist/
+dist-preview/
+
+# Webpack stats
+webpack.statistics*.html
+
+# Certificate files
+*.crt
+*.key
+*.pem
+*.pfx
+
+# IDE
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Package lock (optional - uncomment if preferred)
+# package-lock.json

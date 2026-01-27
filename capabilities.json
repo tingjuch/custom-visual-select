@@ -1,0 +1,62 @@
+{
+    "dataRoles": [
+        {
+            "displayName": "Options",
+            "name": "options",
+            "kind": "Grouping",
+            "description": "Data field containing the select options"
+        }
+    ],
+    "objects": {
+        "selectSettings": {
+            "displayName": "Select Settings",
+            "properties": {
+                "isMulti": {
+                    "displayName": "Multi-select",
+                    "description": "Allow selecting multiple options",
+                    "type": {
+                        "bool": true
+                    }
+                },
+                "isClearable": {
+                    "displayName": "Clearable",
+                    "description": "Allow clearing all selections",
+                    "type": {
+                        "bool": true
+                    }
+                },
+                "isSearchable": {
+                    "displayName": "Searchable",
+                    "description": "Allow searching/filtering options",
+                    "type": {
+                        "bool": true
+                    }
+                },
+                "placeholder": {
+                    "displayName": "Placeholder",
+                    "description": "Placeholder text when no selection",
+                    "type": {
+                        "text": true
+                    }
+                }
+            }
+        }
+    },
+    "dataViewMappings": [
+        {
+            "categorical": {
+                "categories": {
+                    "for": {
+                        "in": "options"
+                    },
+                    "dataReductionAlgorithm": {
+                        "top": {
+                            "count": 1000
+                        }
+                    }
+                }
+            }
+        }
+    ],
+    "privileges": []
+}
