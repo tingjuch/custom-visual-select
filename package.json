@@ -12,7 +12,8 @@
     "start": "pbiviz start",
     "package": "pbiviz package",
     "lint": "npx eslint .",
-    "preview": "webpack serve --config webpack.preview.config.js --mode development"
+    "preview": "webpack serve --config webpack.preview.config.js --mode development",
+    "preview:vanilla": "webpack serve --config webpack.vanilla-preview.config.js --mode development"
   },
   "dependencies": {
     "powerbi-visuals-api": "~5.3.0",
