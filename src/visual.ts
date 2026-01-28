@@ -41,12 +41,25 @@ export class Visual implements IVisual {
         this.target = options.element;
         this.host = options.host;
 
+        // Set overflow visible on visual container and all parents to allow dropdown to escape
+        this.enableOverflow();
+
         // Create React root
         this.root = createRoot(this.target);
 
         // Initial render with default settings
         this.formattingSettings = new VisualFormattingSettingsModel();
         this.renderComponent([], []);
+    }
+
+    private enableOverflow(): void {
+        // Traverse up the DOM tree and set overflow:visible on all parent elements
+        // This allows the dropdown menu to escape the Power BI visual container
+        let element: HTMLElement | null = this.target;
+        while (element) {
+            element.style.overflow = 'visible';
+            element = element.parentElement;
+        }
     }
 
     private parseDataView(dataView: DataView | undefined): { options: SelectOption[], selectedValues: SelectOption[] } {
