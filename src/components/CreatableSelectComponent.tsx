@@ -68,6 +68,8 @@ export const CreatableSelectComponent: React.FC<CreatableSelectComponentProps> =
                 onCreateOption={handleCreate}
                 placeholder={settings.placeholder}
                 formatCreateLabel={(inputValue) => `Create "${inputValue}"`}
+                menuPortalTarget={document.body}
+                menuPosition="fixed"
                 styles={{
                     container: (base) => ({
                         ...base,
@@ -80,6 +82,10 @@ export const CreatableSelectComponent: React.FC<CreatableSelectComponentProps> =
                         borderRadius: '4px'
                     }),
                     menu: (base) => ({
+                        ...base,
+                        zIndex: 9999
+                    }),
+                    menuPortal: (base) => ({
                         ...base,
                         zIndex: 9999
                     })
