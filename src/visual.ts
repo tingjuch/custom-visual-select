@@ -9,8 +9,6 @@
 
 import powerbi from "powerbi-visuals-api";
 import { FormattingSettingsService } from "powerbi-visuals-utils-formattingmodel";
-import { createRoot, Root } from "react-dom/client";
-import { createElement } from "react";
 
 import "./../style/visual.less";
 
@@ -20,12 +18,12 @@ import IVisual = powerbi.extensibility.visual.IVisual;
 import DataView = powerbi.DataView;
 
 import { VisualFormattingSettingsModel } from "./settings";
-import { CreatableSelectComponent } from "./components/CreatableSelectComponent";
+import { VanillaCreatableSelect } from "./components/VanillaCreatableSelect";
 import { SelectOption, VisualSettings } from "./types";
 
 export class Visual implements IVisual {
     private target: HTMLElement;
-    private root: Root;
+    private dropdown: VanillaCreatableSelect | null = null;
     private formattingSettings: VisualFormattingSettingsModel;
     private formattingSettingsService: FormattingSettingsService;
     private host: powerbi.extensibility.visual.IVisualHost;
@@ -44,12 +42,12 @@ export class Visual implements IVisual {
         // Set overflow visible on visual container and all parents to allow dropdown to escape
         this.enableOverflow();
 
-        // Create React root
-        this.root = createRoot(this.target);
+        // Add container class for styling
+        this.target.classList.add('creatable-select-container');
 
         // Initial render with default settings
         this.formattingSettings = new VisualFormattingSettingsModel();
-        this.renderComponent([], []);
+        this.initializeDropdown([], null);
     }
 
     private enableOverflow(): void {
@@ -62,9 +60,8 @@ export class Visual implements IVisual {
         }
     }
 
-    private parseDataView(dataView: DataView | undefined): { options: SelectOption[], selectedValues: SelectOption[] } {
+    private parseDataView(dataView: DataView | undefined): { options: SelectOption[], selectedValue: SelectOption | null } {
         const options: SelectOption[] = [];
-        const selectedValues: SelectOption[] = [];
 
         if (!dataView?.categorical?.categories?.[0]) {
             // Return sample data if no data is bound
@@ -74,7 +71,7 @@ export class Visual implements IVisual {
                     { value: 'option2', label: 'Option 2' },
                     { value: 'option3', label: 'Option 3' }
                 ],
-                selectedValues: []
+                selectedValue: null
             };
         }
 
@@ -89,40 +86,52 @@ export class Visual implements IVisual {
             });
         });
 
-        return { options, selectedValues };
+        return { options, selectedValue: null };
     }
 
     private getSettings(): VisualSettings {
         const card = this.formattingSettings?.selectSettingsCard;
         return {
-            isMulti: card?.isMulti?.value ?? true,
+            isMulti: false, // Vanilla component is single-select only
             placeholder: card?.placeholder?.value ?? "Select or create options...",
             isClearable: card?.isClearable?.value ?? true,
             isSearchable: card?.isSearchable?.value ?? true
         };
     }
 
-    private renderComponent(options: SelectOption[], selectedValues: SelectOption[]) {
+    private initializeDropdown(options: SelectOption[], selectedValue: SelectOption | null): void {
         const settings = this.getSettings();
 
-        const handleSelectionChange = (selected: SelectOption[]) => {
-            console.log('Selection changed:', selected);
-            // Here you could implement selection syncing with Power BI if needed
-        };
+        // Destroy existing dropdown if any
+        if (this.dropdown) {
+            this.dropdown.destroy();
+        }
 
-        const handleCreateOption = (inputValue: string) => {
-            console.log('New option created:', inputValue);
-        };
+        this.dropdown = new VanillaCreatableSelect({
+            container: this.target,
+            options,
+            selectedValue,
+            settings,
+            onSelectionChange: (selected) => {
+                console.log('Selection changed:', selected);
+                // Here you could implement selection syncing with Power BI if needed
+            },
+            onCreateOption: (inputValue) => {
+                console.log('New option created:', inputValue);
+            }
+        });
+    }
 
-        this.root.render(
-            createElement(CreatableSelectComponent, {
-                options,
-                selectedValues,
-                settings,
-                onSelectionChange: handleSelectionChange,
-                onCreateOption: handleCreateOption
-            })
-        );
+    private updateDropdown(options: SelectOption[], selectedValue: SelectOption | null): void {
+        const settings = this.getSettings();
+
+        if (this.dropdown) {
+            this.dropdown.setOptions(options);
+            this.dropdown.setValue(selectedValue);
+            this.dropdown.updateSettings(settings);
+        } else {
+            this.initializeDropdown(options, selectedValue);
+        }
     }
 
     public update(options: VisualUpdateOptions) {
@@ -135,8 +144,8 @@ export class Visual implements IVisual {
 
         console.log('Visual update', options);
 
-        const { options: selectOptions, selectedValues } = this.parseDataView(options.dataViews?.[0]);
-        this.renderComponent(selectOptions, selectedValues);
+        const { options: selectOptions, selectedValue } = this.parseDataView(options.dataViews?.[0]);
+        this.updateDropdown(selectOptions, selectedValue);
     }
 
     public getFormattingModel(): powerbi.visuals.FormattingModel {
