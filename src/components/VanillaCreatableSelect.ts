@@ -1,10 +1,10 @@
-import { SelectOption, VisualSettings } from '../types';
+import { SelectOption, DropdownSettings } from '../types';
 
 export interface VanillaCreatableSelectProps {
     container: HTMLElement;
     options: SelectOption[];
     selectedValue?: SelectOption | null;
-    settings: VisualSettings;
+    settings: DropdownSettings;
     onSelectionChange?: (selected: SelectOption | null) => void;
     onCreateOption?: (inputValue: string) => void;
 }
@@ -14,7 +14,7 @@ export class VanillaCreatableSelect {
     private options: SelectOption[];
     private filteredOptions: SelectOption[];
     private selectedValue: SelectOption | null;
-    private settings: VisualSettings;
+    private settings: DropdownSettings;
     private onSelectionChange?: (selected: SelectOption | null) => void;
     private onCreateOption?: (inputValue: string) => void;
 
@@ -694,7 +694,7 @@ export class VanillaCreatableSelect {
         }
     }
 
-    public updateSettings(settings: Partial<VisualSettings>): void {
+    public updateSettings(settings: Partial<DropdownSettings>): void {
         this.settings = { ...this.settings, ...settings };
         this.placeholder.textContent = this.settings.placeholder;
         this.updateDisplay();

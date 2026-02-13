@@ -3,14 +3,7 @@ export interface SelectOption {
     readonly label: string;
 }
 
-export interface VisualData {
-    options: SelectOption[];
-    selectedValues: SelectOption[];
-}
-
-export interface VisualSettings {
-    isMulti: boolean;
+export interface DropdownSettings {
     placeholder: string;
     isClearable: boolean;
-    isSearchable: boolean;
 }
