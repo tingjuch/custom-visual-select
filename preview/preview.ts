@@ -1,5 +1,5 @@
 import { VanillaCreatableSelect } from '../src/components/VanillaCreatableSelect';
-import { SelectOption, VisualSettings } from '../src/types';
+import { SelectOption, DropdownSettings } from '../src/types';
 
 // Sample data for preview
 const sampleOptions: SelectOption[] = [
@@ -22,11 +22,9 @@ let currentSelection: SelectOption | null = null;
 let createdOptions: string[] = [];
 
 // Settings
-let settings: VisualSettings = {
-    isMulti: false, // Single select mode
+let settings: DropdownSettings = {
     placeholder: 'Select or create an option...',
     isClearable: true,
-    isSearchable: true
 };
 
 // Initialize the dropdown when DOM is ready

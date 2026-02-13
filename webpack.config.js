@@ -2,10 +2,10 @@ const path = require('path');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 
 module.exports = {
-    entry: './preview/vanilla-preview.ts',
+    entry: './preview/preview.ts',
     output: {
-        filename: 'vanilla-bundle.js',
-        path: path.resolve(__dirname, 'dist-vanilla-preview'),
+        filename: 'bundle.js',
+        path: path.resolve(__dirname, 'dist'),
         clean: true
     },
     resolve: {
@@ -22,16 +22,16 @@ module.exports = {
     },
     plugins: [
         new HtmlWebpackPlugin({
-            template: './preview/vanilla-index.html',
+            template: './preview/index.html',
             filename: 'index.html'
         })
     ],
     devServer: {
         static: {
-            directory: path.join(__dirname, 'dist-vanilla-preview')
+            directory: path.join(__dirname, 'dist')
         },
         compress: true,
-        port: 8081,
+        port: 8080,
         hot: true,
         open: true
     },

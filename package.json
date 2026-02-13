@@ -1,39 +1,17 @@
 {
-  "name": "react-select-visual",
-  "description": "Power BI Custom Visual with React Select Creatable",
-  "version": "1.0.0.0",
-  "repository": {
-    "type": "git",
-    "url": ""
-  },
+  "name": "creatable-dropdown",
+  "description": "Standalone vanilla TypeScript creatable dropdown component",
+  "version": "1.0.0",
   "license": "MIT",
   "scripts": {
-    "pbiviz": "pbiviz",
-    "start": "pbiviz start",
-    "package": "pbiviz package",
-    "lint": "npx eslint .",
-    "preview": "webpack serve --config webpack.preview.config.js --mode development",
-    "preview:vanilla": "webpack serve --config webpack.vanilla-preview.config.js --mode development"
-  },
-  "dependencies": {
-    "powerbi-visuals-api": "~5.3.0",
-    "powerbi-visuals-utils-formattingmodel": "6.0.4",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "react-select": "^5.8.3"
+    "dev": "webpack serve --config webpack.config.js --mode development",
+    "build": "webpack --config webpack.config.js --mode production",
+    "lint": "npx eslint ."
   },
   "devDependencies": {
-    "@types/react": "^18.3.12",
-    "@types/react-dom": "^18.3.1",
     "@typescript-eslint/eslint-plugin": "^8.8.0",
-    "css-loader": "^7.1.2",
     "eslint": "^9.11.1",
-    "eslint-plugin-powerbi-visuals": "^1.0.0",
     "html-webpack-plugin": "^5.6.3",
-    "less": "^4.2.1",
-    "less-loader": "^12.2.0",
-    "powerbi-visuals-tools": "^7.0.2",
-    "style-loader": "^4.0.0",
     "ts-loader": "^9.5.1",
     "typescript": "5.5.4",
     "webpack": "^5.96.1",
